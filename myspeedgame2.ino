@@ -1,10 +1,11 @@
-int player1 = 3;
-int player1LED = 4;
+// setting names for pins
+int player1 = 3; // player 1 button pin
+int player1LED = 4; // player 1 led pin
 
-int player2 = 13;
-int player2LED = 12;
+int player2 = 13; // player 2 button pin
+int player2LED = 12; // player 2 led pin
 
-int restart = 10;
+int restart = 10; // restart button pin
 
 int buzzer = 6;
 
@@ -12,11 +13,13 @@ int redLED = 9;
 int yellowLED = 8;
 int greenLED = 7;
 
+// setting variables to track when the buttons are pressed
+// buttons on my circuit are connected to pins and gnd so i use INPUT_PULLUP and thus 1 is the defealt(buttons not pressed)
 int restartNum = 1;
 int player1Num = 1;
 int player2Num = 1;
 
-int pressed = 0;
+int pressed = 0; // is needed to keep checking for one of the players to press a button
 void setup() {
   // put your setup code here, to run once:
   pinMode(player1, INPUT_PULLUP);
@@ -36,8 +39,8 @@ void setup() {
 
 void loop() {
   // put your main code here, to run repeatedly:
-  pressed = 0;
-  restartNum = 1;
+  pressed = 0; // reactivates the variable after the previous cycle has finished
+  restartNum = 1; // the same
   while (restartNum == 1) {
     restartNum = digitalRead(restart);
     delay(100);
@@ -68,14 +71,14 @@ void loop() {
     delay(600);
     digitalWrite(greenLED, LOW);
 
-    while (pressed == 0) {
+    while (pressed == 0) { // while non of the player buttons are pressed it keeps looping and checking
       player1Num = digitalRead(player1);
       player2Num = digitalRead(player2);
 
       digitalWrite(player1LED, HIGH);
       digitalWrite(player2LED, HIGH);
 
-      if (player1Num < player2Num) {
+      if (player1Num < player2Num) { // player 1 wins variant
         digitalWrite(player2LED, LOW);
 
         digitalWrite(buzzer, HIGH);
@@ -87,9 +90,9 @@ void loop() {
 
         digitalWrite(player1LED, LOW);
 
-        player1Num = 1;
-        pressed = 1;
-      } else if (player1Num > player2Num) {
+        player1Num = 1; // resets the variable for the next cycle
+        pressed = 1; // ends the while loop
+      } else if (player1Num > player2Num) { // player 2 wins variant
         digitalWrite(player1LED, LOW);
 
         digitalWrite(buzzer, HIGH);
@@ -101,8 +104,8 @@ void loop() {
 
         digitalWrite(player2LED, LOW);
 
-        player2Num = 1;
-        pressed = 1;
+        player2Num = 1; // resets the variable for the next cycle
+        pressed = 1; // ends the while loop
       }
     }
   }
