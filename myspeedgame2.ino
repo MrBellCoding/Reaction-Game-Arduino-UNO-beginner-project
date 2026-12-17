@@ -35,6 +35,7 @@ void setup() {
   pinMode(redLED, OUTPUT);
   pinMode(yellowLED, OUTPUT);
   pinMode(greenLED, OUTPUT);
+  randomSeed(analogRead(A0)); // reads the fluctuations in disconnected pin and uses it to set starting value for random number generator  
 }
 
 void loop() {
@@ -68,7 +69,7 @@ void loop() {
     digitalWrite(buzzer, HIGH);
     delay(200);
     digitalWrite(buzzer, LOW);
-    delay(600);
+    delay(random(800, 4001)); // waits for random time between 0.8s and 4s using randomSeed as a starting value to make it random
     digitalWrite(greenLED, LOW);
 
     while (pressed == 0) { // while non of the player buttons are pressed it keeps looping and checking
